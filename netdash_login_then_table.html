@@ -1,0 +1,227 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+#root{font-family:var(--font-sans);min-height:620px}
+.page{animation:fadeIn 0.35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* LOGIN PAGE */
+#login-page{min-height:620px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2d1b6e 0%,#1e3a8a 50%,#0f766e 100%)}
+.login-box{width:340px;background:var(--color-background-primary);border-radius:16px;border:0.5px solid var(--color-border-tertiary);padding:32px 28px}
+.login-logo-ring{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#4f3bb8,#2563eb);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px}
+.login-box h2{text-align:center;font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.login-box .sub{text-align:center;font-size:13px;color:var(--color-text-secondary);margin-bottom:24px}
+.fld{margin-bottom:15px}
+.fld label{display:block;font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px}
+.fld input{width:100%;padding:10px 13px;font-size:14px;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+.fld input:focus{border-color:#4f3bb8;box-shadow:0 0 0 3px rgba(79,59,184,0.13)}
+.fld input.shake{animation:shake 0.3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.err-line{font-size:11px;color:#dc2626;margin-top:4px;min-height:14px}
+.login-btn{width:100%;padding:11px;background:linear-gradient(135deg,#4f3bb8,#2563eb);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;margin-top:4px;transition:opacity 0.2s,transform 0.15s}
+.login-btn:hover{opacity:0.88;transform:translateY(-1px)}
+.login-btn:active{transform:translateY(0)}
+.login-hint{text-align:center;font-size:11px;color:var(--color-text-tertiary);margin-top:14px}
+
+/* DASHBOARD PAGE */
+#dash-page{min-height:620px;background:var(--color-background-tertiary)}
+.dash-header{background:linear-gradient(90deg,#4f3bb8,#2563eb);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.dash-header-left{display:flex;align-items:center;gap:10px}
+.dash-logo{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:16px}
+.dash-title{font-size:15px;font-weight:500;color:#fff}
+.dash-sub{font-size:11px;color:rgba(255,255,255,0.65);margin-top:1px}
+.logout-btn{font-size:12px;color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.12);border:0.5px solid rgba(255,255,255,0.25);border-radius:6px;padding:5px 12px;cursor:pointer;transition:background 0.2s}
+.logout-btn:hover{background:rgba(255,255,255,0.22)}
+.dash-body{padding:18px 20px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:14px 16px}
+.stat-num{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.section-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.tbl-wrap{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:var(--color-background-secondary)}
+thead th{padding:10px 14px;text-align:left;font-weight:500;font-size:12px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+tbody tr{border-bottom:0.5px solid var(--color-border-tertiary);transition:background 0.15s;cursor:pointer}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--color-background-secondary)}
+td{padding:10px 14px;color:var(--color-text-primary);vertical-align:middle}
+.port-pill{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;background:#e6f1fb;color:#0c447c;font-variant-numeric:tabular-nums}
+.proto-tcp{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#eeedfe;color:#3c3489}
+.proto-udp{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#e1f5ee;color:#085041}
+.proto-both{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#faeeda;color:#633806}
+.warn-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;background:#fcebeb;color:#a32d2d;margin-left:4px}
+.desc-cell{color:var(--color-text-secondary);font-size:12px;max-width:200px}
+.filter-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-btn{font-size:11px;padding:4px 12px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;transition:all 0.15s}
+.filter-btn.on{background:#4f3bb8;color:#fff;border-color:#4f3bb8}
+.search-box{flex:1;min-width:120px;padding:5px 10px;font-size:12px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-secondary);color:var(--color-text-primary);outline:none}
+.search-box:focus{border-color:#4f3bb8;box-shadow:0 0 0 2px rgba(79,59,184,0.1)}
+.icon-cell{font-size:15px;width:28px}
+</style>
+
+<div id="root">
+  <div id="login-page" class="page">
+    <div class="login-box">
+      <div class="login-logo-ring">🛰</div>
+      <h2>NetDash</h2>
+      <p class="sub">سجل دخولك للوحة التحكم</p>
+      <div class="fld">
+        <label>اسم المستخدم</label>
+        <input id="uname" type="text" placeholder="أدخل اسم المستخدم"/>
+        <div class="err-line" id="u-err"></div>
+      </div>
+      <div class="fld">
+        <label>كلمة المرور</label>
+        <input id="pw" type="password" placeholder="••••••••"/>
+        <div class="err-line" id="p-err"></div>
+      </div>
+      <button class="login-btn" id="login-btn">دخول</button>
+      <p class="login-hint">تلميح: أي اسم مستخدم + كلمة مرور 6 أحرف على الأقل</p>
+    </div>
+  </div>
+
+  <div id="dash-page" class="page" style="display:none">
+    <div class="dash-header">
+      <div class="dash-header-left">
+        <div class="dash-logo">🛰</div>
+        <div>
+          <div class="dash-title">NetDash — لوحة التحكم</div>
+          <div class="dash-sub">مرجع خدمات الشبكة</div>
+        </div>
+      </div>
+      <button class="logout-btn" id="logout-btn">تسجيل الخروج</button>
+    </div>
+
+    <div class="dash-body">
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num" style="color:#4f3bb8">13</div><div class="stat-lbl">إجمالي الخدمات</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:#2563eb">9</div><div class="stat-lbl">TCP فقط</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:#0f766e">2</div><div class="stat-lbl">UDP فقط</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:#dc2626">1</div><div class="stat-lbl">غير آمن</div></div>
+      </div>
+
+      <div class="section-title">🗂 جدول الخدمات</div>
+      <div class="filter-row">
+        <input class="search-box" id="search" placeholder="ابحث عن خدمة..."/>
+        <button class="filter-btn on" data-f="all">الكل</button>
+        <button class="filter-btn" data-f="TCP">TCP</button>
+        <button class="filter-btn" data-f="UDP">UDP</button>
+        <button class="filter-btn" data-f="UDP/TCP">Mixed</button>
+      </div>
+
+      <div class="tbl-wrap">
+        <table id="svc-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>الخدمة</th>
+              <th>البورت</th>
+              <th>البروتوكول</th>
+              <th>الطبقة</th>
+              <th>الوصف</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SVCS=[
+  {n:'HTTP',icon:'🌐',port:80,proto:'TCP',desc:'نقل صفحات الويب بدون تشفير',unsafe:false},
+  {n:'HTTPS',icon:'🔒',port:443,proto:'TCP',desc:'HTTP مشفر بـ TLS/SSL',unsafe:false},
+  {n:'SSH',icon:'💻',port:22,proto:'TCP',desc:'دخول عن بُعد مشفر وآمن',unsafe:false},
+  {n:'FTP',icon:'📁',port:21,proto:'TCP',desc:'نقل الملفات (غير مشفر)',unsafe:false},
+  {n:'SFTP',icon:'📂',port:22,proto:'TCP',desc:'نقل الملفات عبر SSH بأمان',unsafe:false},
+  {n:'DNS',icon:'🔍',port:53,proto:'UDP/TCP',desc:'تحويل أسماء النطاقات لـ IP',unsafe:false},
+  {n:'SMTP',icon:'✉',port:25,proto:'TCP',desc:'إرسال البريد الإلكتروني',unsafe:false},
+  {n:'POP3',icon:'📬',port:110,proto:'TCP',desc:'استلام البريد وتنزيله محلياً',unsafe:false},
+  {n:'IMAP',icon:'📮',port:143,proto:'TCP',desc:'استلام البريد مع المزامنة',unsafe:false},
+  {n:'RDP',icon:'🖥',port:3389,proto:'TCP',desc:'سطح المكتب البعيد لـ Windows',unsafe:false},
+  {n:'MySQL',icon:'🗄',port:3306,proto:'TCP',desc:'قاعدة بيانات MySQL/MariaDB',unsafe:false},
+  {n:'Telnet',icon:'⚠',port:23,proto:'TCP',desc:'دخول عن بُعد غير مشفر',unsafe:true},
+  {n:'DHCP',icon:'📡',port:67,proto:'UDP',desc:'توزيع عناوين IP تلقائياً',unsafe:false},
+];
+
+let currentFilter='all';
+let searchVal='';
+
+function protoBadge(p){
+  if(p==='TCP') return `<span class="proto-tcp">TCP</span>`;
+  if(p==='UDP') return `<span class="proto-udp">UDP</span>`;
+  return `<span class="proto-both">${p}</span>`;
+}
+
+function renderTable(){
+  const body=document.getElementById('tbl-body');
+  const filtered=SVCS.filter(s=>{
+    const matchF=currentFilter==='all'||s.proto===currentFilter||(currentFilter==='UDP/TCP'&&s.proto.includes('/')&&s.proto.includes('TCP'));
+    const matchS=!searchVal||s.n.toLowerCase().includes(searchVal)||s.desc.includes(searchVal);
+    return matchF&&matchS;
+  });
+  body.innerHTML=filtered.map(s=>`<tr>
+    <td class="icon-cell">${s.icon}</td>
+    <td><strong style="font-weight:500">${s.n}</strong>${s.unsafe?'<span class="warn-badge">غير آمن</span>':''}</td>
+    <td><span class="port-pill">${s.port}</span></td>
+    <td>${protoBadge(s.proto)}</td>
+    <td style="font-size:12px;color:var(--color-text-secondary)">Application</td>
+    <td class="desc-cell">${s.desc}</td>
+  </tr>`).join('');
+}
+
+document.getElementById('login-btn').addEventListener('click', doLogin);
+document.getElementById('uname').addEventListener('keydown',e=>e.key==='Enter'&&doLogin());
+document.getElementById('pw').addEventListener('keydown',e=>e.key==='Enter'&&doLogin());
+
+function doLogin(){
+  const u=document.getElementById('uname');
+  const p=document.getElementById('pw');
+  let ok=true;
+  if(!u.value.trim()){document.getElementById('u-err').textContent='اسم المستخدم مطلوب';u.classList.add('shake');setTimeout(()=>u.classList.remove('shake'),300);ok=false;}
+  else{document.getElementById('u-err').textContent='';}
+  if(p.value.length<6){document.getElementById('p-err').textContent='كلمة المرور 6 أحرف على الأقل';p.classList.add('shake');setTimeout(()=>p.classList.remove('shake'),300);ok=false;}
+  else{document.getElementById('p-err').textContent='';}
+  if(!ok)return;
+  const lp=document.getElementById('login-page');
+  lp.style.transition='opacity 0.3s';
+  lp.style.opacity='0';
+  setTimeout(()=>{
+    lp.style.display='none';
+    const dp=document.getElementById('dash-page');
+    dp.style.display='block';
+    dp.querySelector('.dash-sub').textContent='أهلاً، '+u.value+' 👋';
+    renderTable();
+  },300);
+}
+
+document.getElementById('logout-btn').addEventListener('click',()=>{
+  const dp=document.getElementById('dash-page');
+  dp.style.transition='opacity 0.3s';
+  dp.style.opacity='0';
+  setTimeout(()=>{
+    dp.style.display='none';dp.style.opacity='1';
+    const lp=document.getElementById('login-page');
+    lp.style.display='flex';lp.style.opacity='0';
+    document.getElementById('uname').value='';
+    document.getElementById('pw').value='';
+    setTimeout(()=>{lp.style.transition='opacity 0.3s';lp.style.opacity='1';},10);
+  },300);
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
+    this.classList.add('on');
+    currentFilter=this.dataset.f;
+    renderTable();
+  });
+});
+
+document.getElementById('search').addEventListener('input',function(){
+  searchVal=this.value.trim().toLowerCase();
+  renderTable();
+});
+</script>
